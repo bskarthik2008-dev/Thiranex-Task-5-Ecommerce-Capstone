@@ -1,0 +1,1 @@
+import{_ as e,v as t}from"./index-CyhR3dbx.js";var n=t(e(),1);function r(e){n.useEffect(()=>{document.title=e?`${e} | NovaCart`:`NovaCart | Modern Shopping Experience`},[e])}export{r as t};

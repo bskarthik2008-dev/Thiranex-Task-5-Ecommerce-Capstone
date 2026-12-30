@@ -1,0 +1,83 @@
+/* Reusable components: buttons, cards, forms, states */
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.6rem 1.25rem;
+  border: 2px solid transparent; border-radius: var(--radius-s); font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none;
+  transition: background-color var(--speed), transform var(--speed), box-shadow var(--speed), color var(--speed);
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--brand-dark); box-shadow: var(--shadow); }
+.btn-primary:disabled { background: #64748b; }
+.btn-outline { background: var(--surface); border-color: var(--brand); color: var(--brand-dark); }
+.btn-outline:hover:not(:disabled) { background: var(--brand-soft); }
+.btn-outline.is-active { background: var(--brand-soft); }
+.btn-light { background: #fff; color: var(--brand-dark); }
+.btn-light:hover { background: var(--brand-soft); }
+.btn-outline-light { border-color: #fff; color: #fff; }
+.btn-outline-light:hover { background: rgb(255 255 255 / 16%); }
+.btn-block { width: 100%; }
+.btn-large { min-height: 3.1rem; padding-inline: 1.5rem; }
+.btn-link { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--danger); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Product grid and card */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
+.product-card { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-s); transition: transform var(--speed), box-shadow var(--speed); }
+.product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-l); }
+.product-card-media { display: block; background: #f1f5f9; }
+.product-image { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.product-card-body { display: flex; flex: 1; flex-direction: column; gap: 0.5rem; padding: 1rem; }
+.product-card-category { color: var(--muted); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.product-card-title { flex: 1; font-size: 1.02rem; }
+.product-card-title a { color: var(--ink); text-decoration: none; }
+.product-card-title a:hover { color: var(--brand-dark); text-decoration: underline; }
+.product-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.price { font-size: 1.2rem; font-weight: 800; }
+.rating { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--star); font-weight: 700; }
+.rating svg { color: var(--star); }
+.rating-none { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
+.wishlist-toggle {
+  position: absolute; top: 0.6rem; right: 0.6rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border: 1px solid var(--line); border-radius: 50%; background: rgb(255 255 255 / 95%); color: var(--ink); box-shadow: var(--shadow-s);
+  transition: color var(--speed), transform var(--speed);
+}
+.wishlist-toggle:hover { transform: scale(1.06); color: var(--danger); }
+.wishlist-toggle.is-active { color: var(--danger); }
+
+/* Forms */
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field label { font-weight: 700; font-size: 0.95rem; }
+input[type="search"], select {
+  width: 100%; min-height: 2.9rem; padding: 0.55rem 0.85rem; border: 2px solid #64748b; border-radius: var(--radius-s); background: var(--surface);
+}
+select:disabled { background: #e2e8f0; cursor: not-allowed; }
+.input-icon { position: relative; }
+.input-icon svg { position: absolute; top: 50%; left: 0.8rem; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.input-icon input { padding-left: 2.5rem; }
+
+/* Loading, error and empty states */
+.state-box { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 2.5rem 1.25rem; text-align: center; background: var(--surface); border: 2px dashed var(--line); border-radius: var(--radius); }
+.state-box p { max-width: 36rem; }
+.state-error { border: 2px solid var(--danger); border-style: solid; background: var(--danger-soft); color: #7f1d1d; }
+.state-error .muted { color: #7f1d1d; }
+.spinner { width: 2rem; height: 2rem; border: 4px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.skeleton { background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: var(--radius-s); }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skeleton-media { aspect-ratio: 1; border-radius: 0; }
+.skeleton-line { height: 1rem; }
+.skeleton-line.short { width: 55%; }
+.skeleton-card:hover { transform: none; box-shadow: var(--shadow-s); }
+
+/* Toast */
+.toast-region { position: fixed; left: 0; right: 0; bottom: 1rem; z-index: 90; display: flex; justify-content: center; padding-inline: 1rem; pointer-events: none; }
+.toast { max-width: 30rem; padding: 0.75rem 1.25rem; border-radius: var(--radius-s); background: #0f172a; color: #fff; box-shadow: var(--shadow-l); animation: toast-in 0.2s ease-out; }
+@keyframes toast-in { from { transform: translateY(0.75rem); } to { transform: none; } }
+
+/* Quantity control */
+.quantity { display: inline-flex; align-items: center; border: 2px solid #64748b; border-radius: var(--radius-s); background: var(--surface); }
+.quantity-button { width: 2.75rem; height: 2.75rem; border: 0; background: transparent; font-size: 1.3rem; font-weight: 700; }
+.quantity-button:hover:not(:disabled) { background: var(--brand-soft); }
+.quantity-button:disabled { color: #94a3b8; }
+.quantity-value { min-width: 2.25rem; text-align: center; font-weight: 700; }

@@ -1,0 +1,28 @@
+/* Design tokens: every colour, size and shadow used by the app is defined here. */
+:root {
+  --brand: #4f46e5;
+  --brand-dark: #3730a3;
+  --brand-soft: #eef2ff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #dbe1ea;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --success: #166534;
+  --star: #b45309;
+  --focus: #b45309;
+
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --radius-s: 0.5rem;
+  --radius: 0.9rem;
+  --radius-l: 1.4rem;
+  --shadow-s: 0 1px 3px rgb(15 23 42 / 8%);
+  --shadow: 0 8px 24px rgb(15 23 42 / 8%);
+  --shadow-l: 0 16px 40px rgb(15 23 42 / 14%);
+  --speed: 0.18s;
+  --container: 76rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --header-height: 4.25rem;
+}
